@@ -1,8 +1,8 @@
 # AI-BIM Engine
 
-**AI-BIM Engine connects AI agents to AutoCAD, Revit, DXF and IFC.** It is a local MCP server for Windows: Claude,
+**AI-BIM Engine connects AI agents to AutoCAD, Revit, BricsCAD, DXF and IFC.** It is a local MCP server for Windows: Claude,
 Codex (ChatGPT), Cursor, Gemini, VS Code with GitHub Copilot and other MCP clients can read a drawing or model, check
-it, and change it through plans you approve first.
+it, and change it through plans you approve first by default.
 
 Website: [aibimengine.com](https://aibimengine.com/en/) · Facts in one page: [aibimengine.com/en/facts](https://aibimengine.com/en/facts/) ·
 All tools: [aibimengine.com/en/tools](https://aibimengine.com/en/tools/)
@@ -12,15 +12,19 @@ source code.
 
 ## What it does
 
-- **Reads** live AutoCAD 2023-2027 and Revit 2023-2027 (through a plug-in bridge on localhost), and DXF and IFC files
-  without any CAD program. Rooms, walls, doors, levels, annotations, layers, sheets.
+- **Reads** live AutoCAD, BricsCAD and Revit (through a plug-in bridge on localhost), and DXF and IFC files without any
+  CAD program. Rooms, walls, doors, levels, annotations, layers, sheets.
 - **Shows** the drawing to the agent as pictures, so it can see what it is talking about.
 - **Checks** drafting standards (ISO, DE, FR, PL, SK-CZ, UA, UK, US packs), room norms, collisions and annotation overlaps.
-- **Changes** the drawing only through a change plan: validate, preview with a before/after picture, your yes, apply.
-  Every applied plan is logged and can be rolled back.
-- **Stays local.** Drawings stay on your computer; the program does not send them anywhere.
+- **Changes** the drawing only through a change plan: validate, preview with a before/after picture, approval, apply.
+  You choose the mode: Careful (default), Turbo or Autopilot. Every applied plan is in the history and can be rolled back,
+  except scripts and purge (undo those with Ctrl+Z in the program).
+- **Runs locally.** AI-BIM works on your computer. What your AI agent reads goes to the AI service you use with it.
 
-69 MCP tools, 9 agent skills. Full list: [aibimengine.com/en/tools](https://aibimengine.com/en/tools/).
+**Versions:** run live before the release in AutoCAD 2027, Revit 2027 and BricsCAD V25. AutoCAD and Revit 2023-2026 are
+built from the same code but have not been run live. AutoCAD 2015-2022 is a pilot.
+
+72 MCP tools (73 with code mode on), 9 agent skills. Full list: [aibimengine.com/en/tools](https://aibimengine.com/en/tools/).
 
 ## Download
 
@@ -28,12 +32,12 @@ source code.
   Each release also has the same file named with its version (`AI-BIM-<version>.zip`).
 - **Checksum:** the SHA-256 of each ZIP is in the release notes and on the website's download page. In PowerShell:
   `Get-FileHash .\AI-BIM-Windows.zip -Algorithm SHA256`.
-- **Requirements:** Windows 10 or 11, 64-bit. AutoCAD (not LT) or Revit only for live work.
+- **Requirements:** Windows 10 or 11, 64-bit. AutoCAD (not LT), BricsCAD Pro or higher, or Revit only for live work.
 
 ## Connect your agent (about ten minutes)
 
 1. Unpack the ZIP anywhere and start `AI-BIM.exe`. No administrator rights, no Python.
-2. On *Install and updates* press **Install**. It adds the AutoCAD and Revit plug-ins and connects every AI agent it finds:
+2. On *Install and updates* press **Install**. It adds the AutoCAD, BricsCAD and Revit plug-ins and connects every AI agent it finds:
    Claude Code, Claude Desktop, Codex, Cursor, Windsurf, VS Code (Copilot, Cline, Roo Code, Kilo Code), Gemini CLI,
    Antigravity, opencode, LM Studio, Zed. Restart the agent once.
 3. Activate your key on the *License* page. The 14-day trial key is free.
